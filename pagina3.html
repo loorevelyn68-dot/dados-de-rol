@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados - Versión 3</title>
+</head>
+
+<body>
+
+<h1>🎲 Dados (v3: varios dados e historial)</h1>
+
+<input type="number" id="cantidad" value="2" min="1" max="10">
+
+<select id="tipo">
+<option value="4">d4</option>
+<option value="6" selected>d6</option>
+<option value="8">d8</option>
+<option value="12">d12</option>
+<option value="20">d20</option>
+</select>
+
+<div id="resultado">?</div>
+
+<p id="detalle"></p>
+
+<button onclick="lanzar()">Lanzar</button>
+<button onclick="limpiar()">Borrar historial</button>
+
+<ul id="historial"></ul>
+
+<script>
+
+function lanzar(){
+
+const cantidad=Number(document.getElementById("cantidad").value);
+const caras=Number(document.getElementById("tipo").value);
+
+const tiradas=[];
+let suma=0;
+
+for(let i=0;i<cantidad;i++){
+
+const n=Math.floor(Math.random()*caras)+1;
+
+tiradas.push(n);
+suma+=*;
+
+}
+
+document.getElementById("res*ltado").textContent=suma;
+document*getElementById("detalle").textCont*nt=tiradas.join(" + ");
+
+const li=*ocument.createElement("li");
+
+li.t*xtContent=
+cantidad+"d"+caras+": "*
+tiradas.join(", ")+" = "+suma;
+
+d*cument.getElementById("historial")*prepend(li);
+
+}
+
+function limpiar(){
+
+document.getElementById("historial").innerHTML="";
+
+}
+
+</script>
+
+</body>
+</html>
