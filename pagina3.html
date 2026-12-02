@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,158 +8,326 @@
 <title>Dados - Versión 3</title>
 
 <style>
-:root{
---fondo:#f7f3ee;
---tarjeta:#fffdfa;
---texto:#4a4540;
---suave:#9a9188;
---acento:#b08d74;
---linea:#e8e0d6;
+* {
+  box-sizing: border-box;
 }
 
-body{
-font-family:Georgia,"Times New Roman",serif;
-background:var(--fondo);
-color:var(--texto);
-max-width:420px;
-margin:40px auto;
-padding:0 20px;
-text-align:center;
+:root {
+  --fondo: #e8f0f5;
+  --tarjeta: #ffffff;
+  --texto: #263746;
+  --suave: #718096;
+  --acento: #397ca5;
+  --acento-hover: #285d80;
+  --linea: #d5e1e9;
 }
 
-h1{
-font-size:1.3rem;
-font-weight:normal;
-letter-spacing:.06em;
-margin-bottom:28px;
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #e8f0f5, #dceaf2, #f4f8fb);
+  color: var(--texto);
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-#resultado{
-width:130px;
-height:130px;
-margin:28px auto;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:3.4rem;
-color:var(--acento);
-background:var(--tarjeta);
-border:1px solid var(--linea);
-border-radius:24px;
-box-shadow:0 8px 24px rgba(120,100,80,.12);
+.contenedor {
+  width: 100%;
+  max-width: 440px;
+  background: var(--tarjeta);
+  padding: 35px 25px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(35, 65, 85, 0.12);
+  border: 1px solid var(--linea);
 }
 
-#detalle{
-color:var(--suave);
-min-height:1.2em;
-font-style:italic;
+h1 {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+  color: var(--texto);
 }
 
-button,select,input{
-font-family:inherit;
-font-size:1rem;
-padding:10px 18px;
-margin:4px;
-border:1px solid var(--linea);
-border-radius:999px;
-background:var(--tarjeta);
-color:var(--texto);
+.descripcion {
+  color: var(--suave);
+  font-size: 0.95rem;
+  margin-bottom: 25px;
 }
 
-button{
-cursor:pointer;
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
 }
 
-button:hover{
-background:var(--acento);
-color:white;
+select,
+input {
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #f7fafc;
+  color: var(--texto);
+  margin: 5px;
 }
 
-ul{
-list-style:none;
-padding:0;
-margin-top:20px;
-text-align:left;
+input {
+  width: 85px;
+  text-align: center;
 }
 
-li{
-padding:10px 4px;
-border-bottom:1px solid var(--linea);
-color:var(--suave);
-font-size:.95rem;
+select {
+  cursor: pointer;
 }
 
-nav{
-margin-top:30px;
+.configuracion {
+  margin-bottom: 15px;
 }
 
-a{
-color:var(--acento);
-text-decoration:none;
+#resultado {
+  width: 155px;
+  min-height: 155px;
+  margin: 25px auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--acento);
+  background: #edf5fa;
+  border: 2px solid var(--linea);
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(50, 100, 130, 0.10);
+  transition: transform 0.2s;
+  overflow-wrap: anywhere;
+}
+
+#resultado.animar {
+  transform: rotate(5deg) scale(1.06);
+}
+
+#detalle {
+  color: var(--suave);
+  min-height: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.botones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--acento);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--acento-hover);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#historial {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+  text-align: left;
+}
+
+#historial li {
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: #f7fafc;
+  color: var(--texto);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.subtitulo {
+  font-size: 1.05rem;
+  margin-top: 25px;
+  color: var(--texto);
+}
+
+nav {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+a {
+  color: var(--acento);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  margin-top: 25px;
+  color: var(--suave);
+  font-size: 0.8rem;
 }
 </style>
 </head>
 
 <body>
 
-<h1>🎲 Dados (v3: varios dados e historial)</h1>
+<div class="contenedor">
 
-<input type="number" id="cantidad" value="2" min="1" max="10" style="width:60px">
+  <h1>🎲 Dados electrónicos</h1>
 
-<select id="tipo">
-<option value="4">d4</option>
-<option value="6" selected>d6</option>
-<option value="8">d8</option>
-<option value="12">d12</option>
-<option value="20">d20</option>
-</select>
+  <p class="descripcion">
+    Versión 3: lanza varios dados y consulta tu historial.
+  </p>
 
-<div id="resultado">?</div>
+  <div class="configuracion">
 
-<p id="detalle"></p>
+    <label for="cantidad">Cantidad de dados:</label>
 
-<button onclick="lanzar()">Lanzar</button>
-<button onclick="limpiar()">Borrar historial</button>
+    <input
+      type="number"
+      id="cantidad"
+      value="2"
+      min="1"
+      max="10"
+    >
 
-<ul id="historial"></ul>
+    <label for="tipo" style="margin-top:15px;">
+      Selecciona el tipo de dado:
+    </label>
 
-<nav>
-<a href="pagina2.html">← Versión 2</a>
-</nav>
+    <select id="tipo">
+      <option value="4">Dado de 4 caras (d4)</option>
+      <option value="6" selected>Dado de 6 caras (d6)</option>
+      <option value="8">Dado de 8 caras (d8)</option>
+      <option value="12">Dado de 12 caras (d12)</option>
+      <option value="20">Dado de 20 caras (d20)</option>
+    </select>
+
+  </div>
+
+  <div id="resultado" aria-live="polite">?</div>
+
+  <p id="detalle">
+    Aquí aparecerán los resultados de los dados.
+  </p>
+
+  <div class="botones">
+
+    <button onclick="lanzar()">
+      🎲 Lanzar dados
+    </button>
+
+    <button onclick="limpiar()">
+      Borrar historial
+    </button>
+
+  </div>
+
+  <h3 class="subtitulo">📋 Historial de tiradas</h3>
+
+  <ul id="historial">
+  </ul>
+
+  <nav>
+    <a href="pagina2.html">← Regresar a la versión 2</a>
+  </nav>
+
+  <footer>
+    Aplicación de dados | Versión 3
+  </footer>
+
+</div>
 
 <script>
+
 function lanzar() {
 
-const cantidad = Number(document.getElementById("cantidad").value);
-const caras = Number(document.getElementById("tipo").value);
+  const cantidad = Number(
+    document.getElementById("cantidad").value
+  );
 
-const tiradas = [];
-let suma = 0;
+  const caras = Number(
+    document.getElementById("tipo").value
+  );
 
-for (let i = 0; i < cantidad; i++) {
+  const resultado = document.getElementById("resultado");
+  const detalle = document.getElementById("detalle");
+  const historial = document.getElementById("historial");
 
-const n = Math.floor(Math.random() * caras) + 1;
+  if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 10) {
+    alert("Selecciona una cantidad entre 1 y 10 dados.");
+    return;
+  }
 
-tiradas.push(n);
-suma += n;
+  const tiradas = [];
+  let suma = 0;
 
-}
+  for (let i = 0; i < cantidad; i++) {
 
-document.getElementById("resultado").textContent = suma;
-document.getElementById("detalle").textContent = tiradas.join(" + ");
+    const numero = Math.floor(Math.random() * caras) + 1;
 
-const li = document.createElement("li");
+    tiradas.push(numero);
+    suma += numero;
 
-li.textContent =
-cantidad + "d" + caras + ": " +
-tiradas.join(", ") + " = " + suma;
+  }
 
-document.getElementById("historial").prepend(li);
+  resultado.textContent = suma;
+
+  detalle.textContent = tiradas.join(" + ") + " = " + suma;
+
+  resultado.classList.remove("animar");
+
+  void resultado.offsetWidth;
+
+  resultado.classList.add("animar");
+
+  const li = document.createElement("li");
+
+  li.textContent =
+    cantidad + " dado(s) de " + caras +
+    " caras: " + tiradas.join(", ") +
+    " = " + suma;
+
+  historial.prepend(li);
+
 }
 
 function limpiar() {
-document.getElementById("historial").innerHTML = "";
+
+  document.getElementById("historial").innerHTML = "";
+
+  document.getElementById("resultado").textContent = "?";
+
+  document.getElementById("detalle").textContent =
+    "Aquí aparecerán los resultados de los dados.";
+
 }
+
 </script>
 
 </body>
